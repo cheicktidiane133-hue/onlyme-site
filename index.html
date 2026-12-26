@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="OnlyMe, le coffre-fort personnel conçu pour conserver photos, vidéos, documents et conversations sur votre appareil.">
   <meta name="theme-color" content="#0c1421">
+  <meta name="referrer" content="no-referrer">
   <title>OnlyMe — Votre vie privée, sur votre appareil</title>
   <link rel="stylesheet" href="style.css">
 </head>
@@ -14,6 +15,7 @@
       <a class="brand" href="#accueil" aria-label="OnlyMe, accueil"><span class="brand-mark" aria-hidden="true">✓</span>OnlyMe</a>
       <nav aria-label="Navigation principale">
         <a href="#fonctionnalites">Fonctionnalités</a>
+        <a href="#importer" class="nav-import">Importer mes fichiers</a>
         <a href="#confidentialite">Confidentialité</a>
         <a href="#disponibilite">Disponibilité</a>
       </nav>
@@ -26,7 +28,10 @@
         <span class="status"><span class="status-dot"></span> Coffre-fort personnel · En développement</span>
         <h1>Votre vie privée.<br><span>Votre appareil.</span></h1>
         <p class="intro">Un espace personnel pour conserver vos photos, vidéos, documents et conversations à l'abri des regards. Conçu pour fonctionner sans compte ni stockage cloud.</p>
-        <a class="button" href="#fonctionnalites">Découvrir OnlyMe <span aria-hidden="true">→</span></a>
+        <div class="hero-actions">
+          <a class="button" href="#importer">Importer mes fichiers <span aria-hidden="true">→</span></a>
+          <a class="secondary-link" href="#fonctionnalites">Découvrir OnlyMe</a>
+        </div>
         <p class="platforms">Android <span>·</span> iPhone en développement</p>
       </div>
       <div class="preview" aria-label="Illustration de l'interface OnlyMe">
@@ -57,12 +62,38 @@
       </div>
     </section>
 
+    <section id="importer" class="import-section container" aria-labelledby="import-title">
+      <div class="import-panel">
+        <div class="import-copy">
+          <div class="import-heading"><span class="feature-icon" aria-hidden="true">⇄</span><h2 id="import-title">Importer mes fichiers</h2></div>
+          <p>Envoie des photos, vidéos et documents de ton ordinateur vers ton coffre OnlyMe sur Android. Le transfert s'effectue sur ton Wi-Fi local : aucun fichier n'est téléversé sur ce site ni sur GitHub.</p>
+          <div class="import-steps">
+            <article><h3>Démarre OnlyMe sur ton PC</h3><p>Ouvre le raccourci <strong>OnlyMe-Transfert-PC.cmd</strong> sur ton Bureau. Laisse la fenêtre ouverte.</p><details><summary>Autre méthode : PowerShell</summary><pre><code>cd C:\onlyme
+node .\pc-transfer\sender.cjs</code></pre></details></article>
+            <article><h3>Sélectionne les fichiers</h3><p>Ouvre le transfert local, choisis les fichiers, puis clique sur Préparer le transfert.</p></article>
+            <article><h3>Reçois-les dans OnlyMe</h3><p>Sur ton téléphone connecté au même réseau Wi-Fi privé, ouvre <strong>Recevoir depuis l'ordinateur</strong> et saisis les informations affichées sur le PC.</p></article>
+          </div>
+        </div>
+        <div class="import-action">
+          <div class="transfer-visual" aria-hidden="true">
+            <div class="computer-drawing"><div class="computer-screen"><span>✓</span></div><div class="computer-base"></div></div>
+            <div class="transfer-wire">···<span>→</span>···</div>
+            <div class="phone-drawing"><span>✓</span></div>
+          </div>
+          <h3>Ordinateur → téléphone</h3>
+          <p>Ouvre la page privée de transfert sur cet ordinateur.</p>
+          <a class="button transfer-button" href="http://127.0.0.1:5186/" target="_blank" rel="noopener noreferrer">Ouvrir le transfert local <span aria-hidden="true">↗</span></a>
+          <p class="transfer-note">Sur le PC uniquement. Si la page ne s'ouvre pas, démarre d'abord OnlyMe-Transfert-PC. Version de test Android : utilise uniquement des fichiers ordinaires.</p>
+        </div>
+      </div>
+    </section>
+
     <section id="confidentialite" class="privacy">
       <div class="container privacy-layout">
         <div><span class="privacy-mark" aria-hidden="true">✓</span><h2>Local par conception.</h2><p>OnlyMe est conçu pour séparer le coffre de ce site public. Vos fichiers ne sont pas destinés à être envoyés vers GitHub ni vers un serveur de stockage.</p></div>
         <div class="privacy-details">
           <article><h3>Protection du coffre</h3><p>Code PIN, chiffrement des fichiers et sauvegarde locale chiffrée sont prévus dans l'application.</p></article>
-          <article><h3>Ce site ne reçoit aucun fichier</h3><p>Il présente OnlyMe et ne comporte ni formulaire d'importation, ni compte, ni coffre en ligne.</p></article>
+          <article><h3>Ce site ne reçoit aucun fichier</h3><p>Il présente OnlyMe et donne accès à la page de transfert sur ton propre ordinateur. Le site public ne reçoit ni compte ni fichier.</p></article>
           <a href="confidentialite.html" class="text-link">Lire la politique de confidentialité →</a>
         </div>
       </div>
